@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0e14">
+<meta name="description" content="PSR3 от Remake Studio — ознакомительная страница и запуск полной версии в TurboWarp.">
+<title>PSR3 — Remake Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#090c12;--panel:#121a27;--line:#2c394d;--text:#f3f6fb;--muted:#a4afc0;--gold:#d7b56f;--blue:#9ebaff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#203452 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{width:min(920px,calc(100% - 32px));margin:auto}header{border-bottom:1px solid #ffffff14;background:#090c12c9;backdrop-filter:blur(12px)}.bar{height:66px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:21px;font-weight:900;letter-spacing:.16em;color:white;text-decoration:none}.tag{font-size:11px;letter-spacing:.15em;color:var(--gold);font-weight:800}
+main{padding:64px 0 76px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.2em}h1{font-size:clamp(45px,9vw,82px);letter-spacing:-.06em;line-height:1;margin:16px 0}p{color:var(--muted)}.lead{font-size:18px;max-width:660px}.panel{margin-top:32px;padding:26px;border:1px solid var(--line);background:linear-gradient(145deg,#172337,#101721);border-radius:20px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:11px;text-decoration:none;font-weight:750}.primary{background:linear-gradient(100deg,#e3c47b,#b38a45);color:#15120c}.secondary{border:1px solid #47556b;color:#e6edf8}.disabled{opacity:.45;pointer-events:none}.status{font-size:13px;color:var(--muted);margin-top:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.item{border:1px solid var(--line);border-radius:14px;padding:18px;background:#0d131d}.item strong{display:block;margin-bottom:4px}.item span{font-size:13px;color:var(--muted)}a.inline{color:var(--blue)}footer{border-top:1px solid #ffffff14;color:#7f8b9e;padding:24px 0 34px;font-size:13px}
+@media(max-width:600px){main{padding-top:42px}.grid{grid-template-columns:1fr}.panel{padding:20px}.bar{height:58px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="./play.html">PSR3</a><span class="tag">REMAKE STUDIO</span></div></header>
+<main class="wrap">
+<div class="eyebrow">AN INDEPENDENT PROJECT BY REMAKE STUDIO</div>
+<h1>PSR3</h1>
+<p class="lead">Добро пожаловать в PSR3 — экспериментальный игровой проект, созданный с нуля в TurboWarp. Эта страница помогает открыть полную версию проекта без облегчённой или переделанной копии.</p>
+<section class="panel">
+<div class="eyebrow">FULL EXPERIENCE</div>
+<h2>Запустить полную версию</h2>
+<p>PSR3 использует возможности TurboWarp и сторонние расширения. Для полноценной работы открой проект в TurboWarp.</p>
+<div class="actions">
+<a id="launch" class="button primary disabled" href="#" target="_blank" rel="noopener noreferrer">Проверяем файл проекта…</a>
+<a id="download" class="button secondary disabled" href="#">Скачать PSR3 (.sb3)</a>
+</div>
+<div id="status" class="status" role="status">Проверяем доступность файла PSR3…</div>
+</section>
+<div class="grid">
+<div class="item"><strong>Создано с нуля</strong><span>Оригинальный проект Remake Studio, разработанный в TurboWarp.</span></div>
+<div class="item"><strong>Полная версия</strong><span>Для запуска используются исходный проект и поддерживаемые TurboWarp функции.</span></div>
+<div class="item"><strong>Документы</strong><span><a class="inline" href="./">Privacy Policy и Terms of Use</a></span></div>
+<div class="item"><strong>Поддержка</strong><span><a class="inline" href="mailto:remake1studio@gmail.com">remake1studio@gmail.com</a> · <a class="inline" href="https://t.me/remake1studio" target="_blank" rel="noopener noreferrer">@remake1studio</a></span></div>
+</div>
+<p style="margin-top:28px;font-size:13px">PSR3 — независимый фанатский проект. Он не является официальным продуктом Sony, PlayStation, Mojang или других упоминаемых правообладателей.</p>
+</main>
+<footer><div class="wrap">© 2026 Remake Studio · PSR3</div></footer>
+<script>
+(() => {
+  const projectUrl = new URL('./PSR3-1.02B.sb3', location.href).href;
+  const launchUrl = 'https://turbowarp.org/?project_url=' + encodeURIComponent(projectUrl) + '&project_title=' + encodeURIComponent('PSR3 1.02B');
+  const launch = document.getElementById('launch');
+  const download = document.getElementById('download');
+  const status = document.getElementById('status');
+  fetch(projectUrl, {method:'HEAD', cache:'no-store'}).then(response => {
+    if (!response.ok) throw new Error('not uploaded');
+    launch.href = launchUrl;
+    download.href = projectUrl;
+    launch.classList.remove('disabled');
+    download.classList.remove('disabled');
+    launch.textContent = 'Открыть PSR3 в TurboWarp ↗';
+    status.textContent = 'Файл проекта доступен. Можно запускать PSR3.';
+  }).catch(() => {
+    launch.textContent = 'Файл проекта ещё не загружен';
+    status.textContent = 'Чтобы включить запуск, добавьте PSR3-1.02B.sb3 в корень репозитория PSR-legal и отправьте изменения на GitHub.';
+  });
+})();
+</script>
+</body></html>
