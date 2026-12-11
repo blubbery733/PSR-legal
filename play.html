@@ -9,7 +9,7 @@
 :root{color-scheme:dark;--bg:#090c12;--panel:#121a27;--line:#2c394d;--text:#f3f6fb;--muted:#a4afc0;--gold:#d7b56f;--blue:#9ebaff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#203452 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
 .wrap{width:min(920px,calc(100% - 32px));margin:auto}header{border-bottom:1px solid #ffffff14;background:#090c12c9;backdrop-filter:blur(12px)}.bar{height:66px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:21px;font-weight:900;letter-spacing:.16em;color:white;text-decoration:none}.tag{font-size:11px;letter-spacing:.15em;color:var(--gold);font-weight:800}
-main{padding:64px 0 76px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.2em}h1{font-size:clamp(45px,9vw,82px);letter-spacing:-.06em;line-height:1;margin:16px 0}p{color:var(--muted)}.lead{font-size:18px;max-width:660px}.panel{margin-top:32px;padding:26px;border:1px solid var(--line);background:linear-gradient(145deg,#172337,#101721);border-radius:20px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:11px;text-decoration:none;font-weight:750}.primary{background:linear-gradient(100deg,#e3c47b,#b38a45);color:#15120c}.secondary{border:1px solid #47556b;color:#e6edf8}.disabled{opacity:.45;pointer-events:none}.status{font-size:13px;color:var(--muted);margin-top:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.item{border:1px solid var(--line);border-radius:14px;padding:18px;background:#0d131d}.item strong{display:block;margin-bottom:4px}.item span{font-size:13px;color:var(--muted)}a.inline{color:var(--blue)}footer{border-top:1px solid #ffffff14;color:#7f8b9e;padding:24px 0 34px;font-size:13px}
+main{padding:64px 0 76px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.2em}h1{font-size:clamp(45px,9vw,82px);letter-spacing:-.06em;line-height:1;margin:16px 0}p{color:var(--muted)}.lead{font-size:18px;max-width:660px}.panel{margin-top:32px;padding:26px;border:1px solid var(--line);background:linear-gradient(145deg,#172337,#101721);border-radius:20px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:11px;text-decoration:none;font-weight:750}.primary{background:linear-gradient(100deg,#e3c47b,#b38a45);color:#15120c}.disabled{opacity:.45;pointer-events:none}.status{font-size:13px;color:var(--muted);margin-top:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.item{border:1px solid var(--line);border-radius:14px;padding:18px;background:#0d131d}.item strong{display:block;margin-bottom:4px}.item span{font-size:13px;color:var(--muted)}a.inline{color:var(--blue)}footer{border-top:1px solid #ffffff14;color:#7f8b9e;padding:24px 0 34px;font-size:13px}
 @media(max-width:600px){main{padding-top:42px}.grid{grid-template-columns:1fr}.panel{padding:20px}.bar{height:58px}}
 </style>
 </head>
@@ -25,7 +25,6 @@ main{padding:64px 0 76px}.eyebrow{color:var(--gold);font-size:11px;font-weight:8
 <p>PSR3 использует возможности TurboWarp и сторонние расширения. Для полноценной работы открой проект в TurboWarp.</p>
 <div class="actions">
 <a id="launch" class="button primary disabled" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Проверяем файл проекта…</a>
-<a id="download" class="button secondary disabled" href="#" aria-disabled="true">Скачать PSR3 (.sb3)</a>
 </div>
 <div id="status" class="status" role="status" aria-live="polite">Проверяем доступность файла PSR3…</div>
 </section>
@@ -44,7 +43,6 @@ main{padding:64px 0 76px}.eyebrow{color:var(--gold);font-size:11px;font-weight:8
   const projectUrl = new URL('./PSR3%201.02B%20.sb3', location.href).href;
   const launchUrl = 'https://turbowarp.org/?project_url=' + encodeURIComponent(projectUrl) + '&project_title=' + encodeURIComponent('PSR3 1.02B');
   const launch = document.getElementById('launch');
-  const download = document.getElementById('download');
   const status = document.getElementById('status');
 
   const enableLink = (element, url) => {
@@ -58,7 +56,6 @@ main{padding:64px 0 76px}.eyebrow{color:var(--gold);font-size:11px;font-weight:8
     .then(response => {
       if (!response.ok) throw new Error('HTTP ' + response.status);
       enableLink(launch, launchUrl);
-      enableLink(download, projectUrl);
       launch.textContent = 'Открыть PSR3 в TurboWarp ↗';
       status.textContent = 'Файл проекта доступен. Можно запускать PSR3.';
     })
