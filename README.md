@@ -31,7 +31,6 @@ PSR — независимый проект Remake Studio. Полная верс
 | `PSR3 1.02B .sb3` | Основной файл проекта Scratch/TurboWarp |
 | `play.html` | Страница запуска полной версии в TurboWarp |
 | `index.html` | Legal Center: политика конфиденциальности и условия использования |
-| `SCRATCH-PAGE-DESCRIPTION.txt` | Текст и ссылки для описания проекта на Scratch |
 
 ## Контакты
 
