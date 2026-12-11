@@ -2,7 +2,7 @@
 
 <div align="center">
 
-**Официальная страница проекта PSR3**
+**Официальная страница проекта PSR**
 
 Экспериментальный игровой проект, созданный в TurboWarp.
 
@@ -14,7 +14,7 @@
 
 ## О проекте
 
-PSR3 — независимый проект Remake Studio. Полная версия запускается в **TurboWarp**, поскольку использует его возможности и дополнительные расширения.
+PSR — независимый проект Remake Studio. Полная версия запускается в **TurboWarp**, поскольку использует его возможности и дополнительные расширения.
 
 ## Быстрые ссылки
 
@@ -23,7 +23,6 @@ PSR3 — независимый проект Remake Studio. Полная вер�
 | Запуск проекта | [Открыть PSR3](https://blubbery733.github.io/PSR-legal/play.html) |
 | Политика конфиденциальности | [Privacy Policy](https://blubbery733.github.io/PSR-legal/#privacy) |
 | Условия использования | [Terms of Use](https://blubbery733.github.io/PSR-legal/#terms) |
-| Страница проекта на GitHub | [PSR-legal](https://github.com/blubbery733/PSR-legal) |
 
 ## Структура репозитория
 
@@ -33,13 +32,6 @@ PSR3 — независимый проект Remake Studio. Полная вер�
 | `play.html` | Страница запуска полной версии в TurboWarp |
 | `index.html` | Legal Center: политика конфиденциальности и условия использования |
 | `SCRATCH-PAGE-DESCRIPTION.txt` | Текст и ссылки для описания проекта на Scratch |
-| `README.md` | Описание репозитория |
-
-## Запуск
-
-1. Перейдите на [страницу PSR3](https://blubbery733.github.io/PSR-legal/play.html).
-2. Нажмите **«Открыть PSR3 в TurboWarp»**.
-3. Дождитесь загрузки проекта в TurboWarp.
 
 ## Контакты
 
