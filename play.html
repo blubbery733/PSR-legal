@@ -24,15 +24,15 @@ main{padding:64px 0 76px}.eyebrow{color:var(--gold);font-size:11px;font-weight:8
 <h2>Запустить полную версию</h2>
 <p>PSR3 использует возможности TurboWarp и сторонние расширения. Для полноценной работы открой проект в TurboWarp.</p>
 <div class="actions">
-<a id="launch" class="button primary disabled" href="#" target="_blank" rel="noopener noreferrer">Проверяем файл проекта…</a>
-<a id="download" class="button secondary disabled" href="#">Скачать PSR3 (.sb3)</a>
+<a id="launch" class="button primary disabled" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Проверяем файл проекта…</a>
+<a id="download" class="button secondary disabled" href="#" aria-disabled="true">Скачать PSR3 (.sb3)</a>
 </div>
-<div id="status" class="status" role="status">Проверяем доступность файла PSR3…</div>
+<div id="status" class="status" role="status" aria-live="polite">Проверяем доступность файла PSR3…</div>
 </section>
 <div class="grid">
 <div class="item"><strong>Создано с нуля</strong><span>Оригинальный проект Remake Studio, разработанный в TurboWarp.</span></div>
 <div class="item"><strong>Полная версия</strong><span>Для запуска используются исходный проект и поддерживаемые TurboWarp функции.</span></div>
-<div class="item"><strong>Документы</strong><span><a class="inline" href="./">Privacy Policy и Terms of Use</a></span></div>
+<div class="item"><strong>Документы</strong><span><a class="inline" href="./#privacy">Privacy Policy</a> · <a class="inline" href="./#terms">Terms of Use</a></span></div>
 <div class="item"><strong>Поддержка</strong><span><a class="inline" href="mailto:remake1studio@gmail.com">remake1studio@gmail.com</a> · <a class="inline" href="https://t.me/remake1studio" target="_blank" rel="noopener noreferrer">@remake1studio</a></span></div>
 </div>
 <p style="margin-top:28px;font-size:13px">PSR3 — независимый фанатский проект. Он не является официальным продуктом Sony, PlayStation, Mojang или других упоминаемых правообладателей.</p>
@@ -40,23 +40,33 @@ main{padding:64px 0 76px}.eyebrow{color:var(--gold);font-size:11px;font-weight:8
 <footer><div class="wrap">© 2026 Remake Studio · PSR3</div></footer>
 <script>
 (() => {
-  const projectUrl = new URL('./PSR3-1.02B.sb3', location.href).href;
+  // Точное имя SB3-файла в корне репозитория PSR-legal.
+  const projectUrl = new URL('./PSR3%201.02B%20.sb3', location.href).href;
   const launchUrl = 'https://turbowarp.org/?project_url=' + encodeURIComponent(projectUrl) + '&project_title=' + encodeURIComponent('PSR3 1.02B');
   const launch = document.getElementById('launch');
   const download = document.getElementById('download');
   const status = document.getElementById('status');
-  fetch(projectUrl, {method:'HEAD', cache:'no-store'}).then(response => {
-    if (!response.ok) throw new Error('not uploaded');
-    launch.href = launchUrl;
-    download.href = projectUrl;
-    launch.classList.remove('disabled');
-    download.classList.remove('disabled');
-    launch.textContent = 'Открыть PSR3 в TurboWarp ↗';
-    status.textContent = 'Файл проекта доступен. Можно запускать PSR3.';
-  }).catch(() => {
-    launch.textContent = 'Файл проекта ещё не загружен';
-    status.textContent = 'Чтобы включить запуск, добавьте PSR3-1.02B.sb3 в корень репозитория PSR-legal и отправьте изменения на GitHub.';
-  });
+
+  const enableLink = (element, url) => {
+    element.href = url;
+    element.classList.remove('disabled');
+    element.removeAttribute('aria-disabled');
+  };
+
+  // Проверяем, что Pages действительно отдаёт SB3-файл.
+  fetch(projectUrl, { method: 'HEAD', cache: 'no-store' })
+    .then(response => {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      enableLink(launch, launchUrl);
+      enableLink(download, projectUrl);
+      launch.textContent = 'Открыть PSR3 в TurboWarp ↗';
+      status.textContent = 'Файл проекта доступен. Можно запускать PSR3.';
+    })
+    .catch(() => {
+      launch.textContent = 'Файл проекта пока недоступен';
+      status.textContent = 'Проверьте, что GitHub Pages включён и файл «PSR3 1.02B .sb3» опубликован в корне репозитория.';
+    });
 })();
 </script>
-</body></html>
+</body>
+</html>
